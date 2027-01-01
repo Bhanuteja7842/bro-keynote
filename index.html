@@ -468,7 +468,7 @@
             <li>Continuous mic streaming with <strong>Active Noise Cancellation</strong></li>
             <li>Change-gated live screen capture (<code>FrameRing</code>)</li>
             <li>Echo-gated barge-in + interruptible speech output</li>
-            <li>Wake word: <code>Bro</code> / <code>Hey Bro</code> / <code>B.R.O.</code> (+ <code>Brok</code>/<code>Jarvis</code> fallback)</li>
+            <li>Wake word: <code>Bro</code> / <code>Hey Bro</code> / <code>B.R.O.</code> (+ <code>Brok</code>/<code>BRO</code> fallback)</li>
           </ul>
         </div>
         <div class="card mint">
@@ -553,7 +553,7 @@
         <div class="flow-node">
           <span class="pill mint" style="align-self:center;">OUTPUT</span>
           <strong>Act &amp; Project</strong>
-          <span><code>JarvisToolkit</code> OS tools<br/>Click-Through Overlay<br/>Web/Mobile HUD + TTS</span>
+          <span><code>BROToolkit</code> OS tools<br/>Click-Through Overlay<br/>Web/Mobile HUD + TTS</span>
         </div>
       </div>
       <div class="grid-3 flex-1">
@@ -585,7 +585,7 @@
 │   ├── research\  (cited briefs)
 │   ├── security\  (CVSS audit logs)
 │   ├── uploads\   (docs/img/video)
-│   └── jarvis_*.json / .jsonl
+│   └── bro_*.json / .jsonl
 └── brok.exe / brok*.cmd</div>
         </div>
       </div>
@@ -670,7 +670,7 @@
             <div class="card-title">Wake Gate &amp; Follow-Up</div>
             <ul>
               <li>Wakes on <code>Bro</code>, <code>Hey Bro</code>, <code>B.R.O.</code></li>
-              <li>Legacy fallback: <code>Brok</code> &amp; <code>Jarvis</code></li>
+              <li>Legacy fallback: <code>Brok</code> &amp; <code>BRO</code></li>
               <li><strong>20-second</strong> active dialog window</li>
               <li><code>"Stand down"</code> returns to sleep</li>
               <li><code>"Bro stop"</code> or <strong><code>Esc × 2</code></strong> halts instantly</li>
@@ -688,19 +688,19 @@
           </div>
           <div class="card" style="grid-column:1 / -1;">
             <div class="card-title">Your Own Voice — Free Local Cloning Roadmap <span class="pill mint">RTX 4050 READY</span></div>
-            <p>BRO's <code>JarvisSpeaker.feed_pcm()</code> accepts raw <code>24 kHz</code> PCM directly. On an NVIDIA GPU (verified: <strong>RTX 4050 Laptop 6 GB VRAM + Python 3.11</strong>), users record a clean 10–15 s sample (<code>assets\my_voice.wav</code>) and run <strong>F5-TTS</strong> (native 24 kHz English) or <strong>XTTS-v2</strong> (multilingual) in an isolated local venv at <code>127.0.0.1:8788</code> — zero monthly fees, 100% private.</p>
+            <p>BRO's <code>BROSpeaker.feed_pcm()</code> accepts raw <code>24 kHz</code> PCM directly. On an NVIDIA GPU (verified: <strong>RTX 4050 Laptop 6 GB VRAM + Python 3.11</strong>), users record a clean 10–15 s sample (<code>assets\my_voice.wav</code>) and run <strong>F5-TTS</strong> (native 24 kHz English) or <strong>XTTS-v2</strong> (multilingual) in an isolated local venv at <code>127.0.0.1:8788</code> — zero monthly fees, 100% private.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 7: ALL 24 MODULES -->
-    <section class="slide" data-title="Complete Module Map (24 Modules)" data-notes="This proves we didn't miss a single detail. Every single Python module inside src/freefall/jarvis/ is documented and purposeful — no fluff, no dead code.">
+    <section class="slide" data-title="Complete Module Map (24 Modules)" data-notes="This proves we didn't miss a single detail. Every single Python module inside src/freefall/bro/ is documented and purposeful — no fluff, no dead code.">
       <div class="slide-header">
         <div>
           <div class="kicker">What We Created</div>
           <h2>Every Single Module Inside <span class="accent">BRO</span></h2>
-          <p class="subtitle">24 cohesive, tested modules under <code>brok-core/src/freefall/jarvis/</code> powering one seamless assistant experience.</p>
+          <p class="subtitle">24 cohesive, tested modules under <code>brok-core/src/freefall/bro/</code> powering one seamless assistant experience.</p>
         </div>
         <span class="brand-stamp">SLIDE 07 / 16</span>
       </div>
@@ -708,7 +708,7 @@
         <div class="mod"><b>cli.py</b><span>CLI flags, <code>.env</code> loading, LAN IP scan, self-signed SAN TLS cert, launcher.</span></div>
         <div class="mod"><b>runtime.py</b><span>Central brain: Live link, Advisor loop, ANC/VAD, local intents, schedules.</span></div>
         <div class="mod"><b>persona.py</b><span>BRO identity, Direct/Advisor directives, local-time &amp; anti-injection rules.</span></div>
-        <div class="mod"><b>wake.py</b><span>Wake word (<code>Bro</code>/<code>Brok</code>/<code>Jarvis</code>), stop/sleep phrases, 20 s window.</span></div>
+        <div class="mod"><b>wake.py</b><span>Wake word (<code>Bro</code>/<code>Brok</code>/<code>BRO</code>), stop/sleep phrases, 20 s window.</span></div>
         <div class="mod"><b>audio_io.py</b><span>Windows <code>winmm.dll</code> capture/playback, <code>sounddevice</code>, chimes.</span></div>
         <div class="mod"><b>noise_cancel.py</b><span>Pure-Python ANC: DC strip, Butterworth BPF, noise gate, AGC.</span></div>
         <div class="mod"><b>tts.py</b><span>Interruptible 24 kHz PCM player + Windows SAPI / PowerShell fallback.</span></div>
@@ -718,7 +718,7 @@
         <div class="mod"><b>offline.py</b><span>Local Whisper Small speech pipeline &amp; built-in zero-cloud commands.</span></div>
         <div class="mod"><b>offline_server.py</b><span>Loopback-only <code>127.0.0.1:8790</code> console with strict CSP &amp; auth.</span></div>
         <div class="mod"><b>tools.py</b><span>Apps, files, folders, Recycle Bin delete/restore, shell, web, UI typing.</span></div>
-        <div class="mod"><b>memory.py</b><span>Thread-safe redacted <code>jarvis_memory.json</code> + append-only conversation log.</span></div>
+        <div class="mod"><b>memory.py</b><span>Thread-safe redacted <code>bro_memory.json</code> + append-only conversation log.</span></div>
         <div class="mod"><b>schedules.py</b><span>Natural-language parser, day + <code>HH:MM:SS</code>, 1.0 s polling, recurrence.</span></div>
         <div class="mod"><b>briefing.py</b><span>Local command routing &amp; daily morning briefing synthesizer.</span></div>
         <div class="mod"><b>missions.py</b><span>Persistent named checklists (30 objectives), archive &amp; resume.</span></div>
@@ -767,10 +767,10 @@
         <div class="card amber">
           <div class="card-title">Persistent Memory &amp; Time <span class="pill amber">CONTINUITY</span></div>
           <ul>
-            <li><strong><code>jarvis_memory.json</code>:</strong> Thread-safe redacted profile &amp; facts</li>
-            <li><strong><code>jarvis_conversations.jsonl</code>:</strong> Append-only full conversation archive (<code>MAX_HISTORY=200</code>)</li>
+            <li><strong><code>bro_memory.json</code>:</strong> Thread-safe redacted profile &amp; facts</li>
+            <li><strong><code>bro_conversations.jsonl</code>:</strong> Append-only full conversation archive (<code>MAX_HISTORY=200</code>)</li>
             <li><strong>Continue Anywhere:</strong> <em>“Where did we stop?”</em> &amp; <em>“What did I ask earlier?”</em></li>
-            <li><strong><code>jarvis_schedules.json</code>:</strong> Weekday + exact <code>HH:MM:SS</code>, polled every <strong>1.0 second</strong></li>
+            <li><strong><code>bro_schedules.json</code>:</strong> Weekday + exact <code>HH:MM:SS</code>, polled every <strong>1.0 second</strong></li>
             <li><strong>Regional Time Only:</strong> Always uses local PC timezone — never raw UTC unless asked</li>
           </ul>
         </div>
@@ -813,15 +813,15 @@
             <div class="card-title">Smart Lights <span class="pill">OPTIONAL</span></div>
             <p>Optional <strong>Home Assistant</strong> integration via allowlisted env vars:</p>
             <ul>
-              <li><code>JARVIS_HA_URL</code> (HTTPS enforced)</li>
-              <li><code>JARVIS_HA_TOKEN</code></li>
-              <li><code>JARVIS_HA_LIGHTS</code> exact list</li>
+              <li><code>BRO_HA_URL</code> (HTTPS enforced)</li>
+              <li><code>BRO_HA_TOKEN</code></li>
+              <li><code>BRO_HA_LIGHTS</code> exact list</li>
               <li>Post-command state check</li>
             </ul>
           </div>
           <div class="card mint" style="grid-column:1 / -1;">
             <div class="card-title">Named Routines &amp; Workflows <span class="pill mint">routines.py</span></div>
-            <p>Chain <strong>1–8 safe catalogue steps</strong> in exact order (never arbitrary shell commands). Stop cancels remaining steps immediately. Saves up to <strong>32 custom routines</strong> in <code>jarvis_routines.json</code>.</p>
+            <p>Chain <strong>1–8 safe catalogue steps</strong> in exact order (never arbitrary shell commands). Stop cancels remaining steps immediately. Saves up to <strong>32 custom routines</strong> in <code>bro_routines.json</code>.</p>
             <div class="chips" style="margin-top:4px;">
               <span class="tag">morning: brief me → phone status</span>
               <span class="tag">focus: mission → notepad → 25m timer</span>
@@ -1077,7 +1077,7 @@
           <ul>
             <li>Structured workspace (<code>brok-core</code>, <code>assets</code>, <code>docs</code>, <code>scripts</code>, <code>memory</code>)</li>
             <li>Native <code>brok.exe</code> launcher, <code>.cmd</code> scripts &amp; <code>Brok.lnk</code> shortcut</li>
-            <li>Renamed to <strong>BRO</strong> (with <code>Brok</code>/<code>Jarvis</code> fallback wake words)</li>
+            <li>Renamed to <strong>BRO</strong> (with <code>Brok</code>/<code>BRO</code> fallback wake words)</li>
             <li>24 integrated modules + Arc Reactor HUD + Click-through overlay</li>
             <li>Pure-Python ANC, Echo Gate &amp; 16/24 kHz Live audio fix</li>
             <li>Uploads (20/12/30 MB), Deep Research, 4-Agent Security Auditor</li>
